@@ -31,7 +31,20 @@ pip install bs4 lxml requests
 python scraper.py
 ```
 
+## Version 2 (scraper_v2.py)
+
+Improved version that automates the link collection process, removing the need for `out.txt`.
+
+### Changes
+* Links are collected automatically from an Amazon.de category page
+* Each run saves to a new timestamped CSV file (e.g. `out_20260620_143022.csv`)
+* Duplicate links are filtered out automatically
+
+### Usage
+Run directly with no setup needed:
+
 ## Notes
 
 * Prices may return NA as Amazon loads pricing dynamically via JavaScript, which BeautifulSoup cannot access.
 * A 2-second delay is built in between requests to avoid being blocked by Amazon.
+* To scrape a different category, change the `category_url` variable in the script.
